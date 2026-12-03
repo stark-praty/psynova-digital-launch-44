@@ -1,73 +1,115 @@
-# Welcome to your Lovable project
+# PSYNOVA Digital
 
-## Project info
+**Technology Consulting & Software Engineering**
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+This repository contains the PSYNOVA Digital corporate website, a React single-page application presenting the company's engineering services, project portfolio, delivery process and consultation channels for startups and SMEs.
 
-## How can I edit this code?
+## Website features
 
-There are several ways of editing your application.
+- Service overview: custom software, ERP and business systems, AI-driven automation, cloud engineering, API integration and technical consulting.
+- Project showcase, delivery methodology, technology overview and company information.
+- Responsive layout, animated sections and light/dark themes with browser-local preference persistence.
+- Consultation links via email and WhatsApp. The contact section opens external communication channels rather than submitting a lead to an application backend.
 
-**Use Lovable**
+## Technology stack
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+| Area | Technology |
+| --- | --- |
+| Frontend | React 18, TypeScript 5.8 |
+| Build tooling | Vite 5, React SWC |
+| Styling and UI | Tailwind CSS 3, shadcn/ui, Radix UI, Lucide |
+| Animation | Framer Motion |
+| Routing | React Router 6 |
+| Data-fetching infrastructure | TanStack Query 5 |
+| Testing | Vitest, Testing Library |
+| Linting | ESLint 9 |
 
-Changes made via Lovable will be committed automatically to this repo.
+The application is a frontend website; the services advertised on it are not backend modules shipped by this repository.
 
-**Use your preferred IDE**
+## Getting started
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+### Prerequisites
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+- Git
+- Node.js 22 LTS (recommended development baseline, not a repository-pinned requirement)
+- npm
 
-Follow these steps:
+### Local development
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+```bash
+git clone https://github.com/stark-praty/psynova-digital-launch-44.git
+cd psynova-digital-launch-44
+npm ci
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+Open http://localhost:8080. Vite provides hot module replacement and is configured to listen on port 8080.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+No API credentials are needed for the inspected landing-page and contact flows. Do not commit secrets or put private credentials in client-side Vite variables.
 
-**Use GitHub Codespaces**
+## Available commands
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Generate a production build |
+| `npm run build:dev` | Build using development mode |
+| `npm run preview` | Preview the generated build locally |
+| `npm run lint` | Run ESLint |
+| `npm test` | Run Vitest once |
+| `npm run test:watch` | Run Vitest in watch mode |
 
-## What technologies are used for this project?
+## Application structure
 
-This project is built with:
+Key source files and their responsibilities:
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+| Path | Responsibility |
+| --- | --- |
+| `index.html` | HTML entry point, page title and social/SEO metadata |
+| `src/main.tsx` | React entry point |
+| `src/App.tsx` | Router, query client, theme and notification providers |
+| `src/pages/Index.tsx` | Landing-page composition |
+| `src/pages/NotFound.tsx` | Catch-all route |
+| `src/components/` | Header, hero, services, projects, process, technology, about, contact and footer |
+| `src/components/ui/` | Reusable UI primitives |
+| `src/components/ThemeProvider.tsx` | Theme state and persistence |
+| `vite.config.ts` | Build and development configuration, including the `@/` source alias |
+| `package.json` | Dependencies and project scripts |
 
-## How can I deploy this project?
+The root route (`/`) renders the landing page. Unmatched routes render the application's not-found page.
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+## Production build and deployment
 
-## Can I connect a custom domain to my Lovable project?
+```bash
+npm ci
+npm run lint
+npm test
+npm run build
+npm run preview
+```
 
-Yes, you can!
+Deploy the generated `dist/` directory to a static web host. The following are generic hosting settings, not a claim about the currently configured production infrastructure:
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+| Setting | Value |
+| --- | --- |
+| Install command | `npm ci` |
+| Build command | `npm run build` |
+| Publish directory | `dist` |
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+Configure the host to serve `index.html` for client-side routes that do not match existing static files, so React Router can handle navigation and not-found pages. Enable HTTPS for public deployments. Use Vite preview only for local verification, not as a production server.
+
+## Maintaining the website
+
+- Update service descriptions in `src/components/Services.tsx`.
+- Update project showcases in `src/components/Projects.tsx`.
+- Update consultation destinations in `src/components/Contact.tsx`.
+- Review page metadata and social preview images in `index.html` before publishing.
+- Run lint, tests and a production build before merging changes.
+
+## Contact
+
+For business enquiries: [contact@psynova.digital](mailto:contact@psynova.digital).
+
+---
+
+PSYNOVA Digital — Technology Consulting & Software Engineering.
